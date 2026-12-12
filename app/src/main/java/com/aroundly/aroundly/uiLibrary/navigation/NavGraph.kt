@@ -22,7 +22,7 @@ import com.aroundly.aroundly.uiLibrary.common.EquipmentShopDetailsScreen
 import com.aroundly.aroundly.uiLibrary.common.HotelDetailsScreen
 import com.aroundly.aroundly.uiLibrary.common.PlaceToVisitDetailsScreen
 import com.aroundly.aroundly.uiLibrary.common.RestaurantDetailsScreen
-import com.aroundly.aroundly.uiLibrary.dashboard.DashboardScreen
+import com.aroundly.aroundly.uiLibrary.main.UserMainScreen
 import com.aroundly.aroundly.uiLibrary.manager.ManagerDashboardScreen
 import com.aroundly.aroundly.uiLibrary.manager.ManagerSignupScreen
 import com.aroundly.aroundly.uiLibrary.map.MapScreen
@@ -133,7 +133,7 @@ fun NavGraph() {
         }
 
         composable("dashboard") {
-            DashboardScreen(
+            UserMainScreen(
                 onLogout = {
                     FirebaseAuth.getInstance().signOut()
                     navController.navigate("login") { popUpTo(0) { inclusive = true } }
@@ -149,9 +149,6 @@ fun NavGraph() {
                 },
                 onEquipmentClick = { e ->
                     navController.navigate("equipment_details/${e.id}")
-                },
-                onMapClick = {
-                    navController.navigate("map")
                 }
             )
         }

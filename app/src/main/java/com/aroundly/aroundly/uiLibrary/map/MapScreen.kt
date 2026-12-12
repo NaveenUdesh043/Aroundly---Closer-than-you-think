@@ -85,7 +85,7 @@ private val CategoryColors = mapOf(
 
 @Composable
 fun MapScreen(
-    onBack: () -> Unit,
+    onBack: (() -> Unit)? = null,
     viewModel: MapViewModel = hiltViewModel()
 ) {
     val currentLocation by viewModel.currentLocation.collectAsStateWithLifecycle()
@@ -368,7 +368,7 @@ private fun Circle(
 }
 
 @Composable
-private fun MapHeader(onBack: () -> Unit) {
+private fun MapHeader(onBack: (() -> Unit)?) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -399,19 +399,21 @@ private fun MapHeader(onBack: () -> Unit) {
                 .fillMaxWidth()
                 .fillMaxHeight()
         ) {
-            IconButton(
-                onClick = onBack,
-                modifier = Modifier
-                    .size(40.dp)
-                    .clip(CircleShape)
-                    .background(Color(0x1AFFFFFF))
-            ) {
-                Icon(
-                    Icons.Default.ArrowBack,
-                    contentDescription = "Back",
-                    tint = White70,
-                    modifier = Modifier.size(20.dp)
-                )
+            if (onBack != null) {
+                IconButton(
+                    onClick = onBack,
+                    modifier = Modifier
+                        .size(40.dp)
+                        .clip(CircleShape)
+                        .background(Color(0x1AFFFFFF))
+                ) {
+                    Icon(
+                        Icons.Default.ArrowBack,
+                        contentDescription = "Back",
+                        tint = White70,
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
             }
 
             Text(

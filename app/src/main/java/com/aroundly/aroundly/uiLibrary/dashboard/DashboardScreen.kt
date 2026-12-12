@@ -131,7 +131,8 @@ fun DashboardScreen(
     onHotelClick: (Hotel) -> Unit,
     onPlaceClick: (PlaceToVisit) -> Unit,
     onEquipmentClick: (EquipmentShop) -> Unit,
-    onMapClick: () -> Unit = {}
+    onMapClick: () -> Unit = {},
+    modifier: Modifier = Modifier
 ) {
     val restaurants by viewModel.filteredRestaurants.collectAsStateWithLifecycle(initialValue = emptyList())
     val hotels by viewModel.filteredHotels.collectAsStateWithLifecycle(initialValue = emptyList())
@@ -222,6 +223,7 @@ fun DashboardScreen(
         }
     ) {
     Scaffold(
+        modifier = modifier,
         containerColor = BgDark
     ) { padding ->
         Box(
