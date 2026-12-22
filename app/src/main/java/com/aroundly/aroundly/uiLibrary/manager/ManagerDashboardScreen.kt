@@ -9,7 +9,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -28,9 +27,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Menu
-import androidx.compose.material.icons.filled.Storefront
 import androidx.compose.material.icons.filled.Image
 import androidx.compose.material.icons.automirrored.filled.Logout
 import androidx.compose.material3.Card
@@ -46,11 +42,8 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.DrawerValue
-import androidx.compose.material3.ModalNavigationDrawer
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
-import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -58,7 +51,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -84,11 +76,7 @@ import com.aroundly.aroundly.ui.theme.TextPrimary
 import com.aroundly.aroundly.ui.theme.PrimaryTealDark
 import com.aroundly.aroundly.uiLibrary.common.GenericDropdown
 import com.aroundly.aroundly.uiLibrary.common.LogoutConfirmBottomSheet
-import kotlinx.coroutines.launch
 import com.aroundly.aroundly.uiLibrary.common.MenuTabContent
-import com.aroundly.aroundly.uiLibrary.common.AppSidemenu
-import com.aroundly.aroundly.uiLibrary.common.SidemenuHeader
-import com.aroundly.aroundly.uiLibrary.common.SidemenuItem
 import com.aroundly.aroundly.uiLibrary.common.rememberImagePicker
 import com.aroundly.aroundly.uiLibrary.common.rememberMultiImagePicker
 import com.aroundly.aroundly.uiLibrary.viewModel.ManagerViewModel
@@ -145,52 +133,6 @@ fun ManagerDashboardScreen(
 
     var showLogoutSheet by remember { mutableStateOf(false) }
 
-    val drawerState = rememberDrawerState(DrawerValue.Closed)
-    val scope = rememberCoroutineScope()
-
-    BackHandler(enabled = drawerState.isOpen) {
-        scope.launch { drawerState.close() }
-    }
-
-    ModalNavigationDrawer(
-        drawerState = drawerState,
-        drawerContent = {
-            AppSidemenu(
-                drawerState = drawerState,
-                scope = scope,
-                header = {
-                    SidemenuHeader(
-                        icon = Icons.Default.Storefront,
-                        title = "My Business",
-                        subtitle = "Manage your listings",
-                        iconBackground = PrimaryTeal,
-                        iconTint = Color.White,
-                        titleColor = TextPrimary,
-                        subtitleColor = TextMuted
-                    )
-                },
-                items = listOf(
-                    SidemenuItem(
-                        label = "My Business",
-                        icon = Icons.Default.Home,
-                        selected = true,
-                        onClick = {}
-                    ),
-                    SidemenuItem(
-                        label = "Logout",
-                        icon = Icons.AutoMirrored.Filled.Logout,
-                        isDestructive = true,
-                        onClick = { showLogoutSheet = true }
-                    )
-                ),
-                containerColor = SurfaceWhite,
-                selectedContainerColor = PrimaryTeal.copy(alpha = 0.12f),
-                selectedContentColor = PrimaryTeal,
-                unselectedContentColor = Color(0xFF44403C),
-                destructiveContentColor = Rose
-            )
-        }
-    ) {
     Scaffold(
         topBar = {
             TopAppBar(
@@ -199,15 +141,6 @@ fun ManagerDashboardScreen(
                     containerColor = PrimaryTeal,
                     titleContentColor = Color.White
                 ),
-                navigationIcon = {
-                    IconButton(onClick = { scope.launch { drawerState.open() } }) {
-                        Icon(
-                            Icons.Default.Menu,
-                            contentDescription = "Open menu",
-                            tint = Color.White
-                        )
-                    }
-                },
                 actions = {
                     IconButton(onClick = { showLogoutSheet = true }) {
                         Icon(
@@ -530,7 +463,6 @@ fun ManagerDashboardScreen(
                 Spacer(Modifier.height(8.dp))
             }
         }
-    }
     }
 
     if (showLogoutSheet) {

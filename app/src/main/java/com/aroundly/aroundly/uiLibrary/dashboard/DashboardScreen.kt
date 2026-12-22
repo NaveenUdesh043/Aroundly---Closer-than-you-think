@@ -30,22 +30,15 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Logout
-import androidx.compose.material.icons.filled.Menu
-import androidx.compose.material.icons.filled.Explore
-import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Hotel
 import androidx.compose.material.icons.filled.LocationOn
+import androidx.compose.material.icons.filled.Logout
 import androidx.compose.material.icons.filled.Map
 import androidx.compose.material.icons.filled.Place
 import androidx.compose.material.icons.filled.Restaurant
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.ShoppingCart
 import androidx.compose.material3.Card
-import androidx.compose.material3.DrawerValue
-import androidx.compose.material3.DrawerState
-import androidx.compose.material3.ModalNavigationDrawer
-import androidx.compose.material3.rememberDrawerState
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -56,7 +49,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -65,7 +57,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -112,17 +103,12 @@ import com.aroundly.aroundly.ui.theme.TextSecondary
 import com.aroundly.aroundly.ui.theme.StatusPending
 import com.aroundly.aroundly.ui.theme.StatusApproved
 import com.aroundly.aroundly.ui.theme.StatusRejected
-import com.aroundly.aroundly.uiLibrary.common.AppSidemenu
 import com.aroundly.aroundly.uiLibrary.common.GenericDropdown
 import com.aroundly.aroundly.uiLibrary.common.LogoutConfirmBottomSheet
-import com.aroundly.aroundly.uiLibrary.common.SidemenuHeader
-import com.aroundly.aroundly.uiLibrary.common.SidemenuItem
 import com.aroundly.aroundly.uiLibrary.viewModel.DashboardViewModel
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.aroundly.aroundly.uiLibrary.common.AnimatedCardAppear
-import kotlinx.coroutines.launch
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DashboardScreen(
     viewModel: DashboardViewModel = hiltViewModel(),
@@ -171,57 +157,6 @@ fun DashboardScreen(
         Triple("Travel Rentals", Icons.Default.ShoppingCart, Color(0xFF1565C0))
     )
 
-    val drawerState = rememberDrawerState(DrawerValue.Closed)
-    val scope = rememberCoroutineScope()
-
-    BackHandler(enabled = drawerState.isOpen) {
-        scope.launch { drawerState.close() }
-    }
-
-    ModalNavigationDrawer(
-        drawerState = drawerState,
-        drawerContent = {
-            AppSidemenu(
-                drawerState = drawerState,
-                scope = scope,
-                header = {
-                    SidemenuHeader(
-                        icon = Icons.Default.Explore,
-                        title = "Aroundly",
-                        subtitle = "Discover amazing places",
-                        iconBackground = Amber,
-                        iconTint = BgDark,
-                        titleColor = White,
-                        subtitleColor = White70
-                    )
-                },
-                items = listOf(
-                    SidemenuItem(
-                        label = "Home",
-                        icon = Icons.Default.Home,
-                        selected = true,
-                        onClick = {}
-                    ),
-                    SidemenuItem(
-                        label = "Map",
-                        icon = Icons.Default.Map,
-                        onClick = onMapClick
-                    ),
-                    SidemenuItem(
-                        label = "Logout",
-                        icon = Icons.Default.Logout,
-                        isDestructive = true,
-                        onClick = { showLogoutSheet = true }
-                    )
-                ),
-                containerColor = BgMid,
-                selectedContainerColor = Color(0x1AFFFFFF),
-                selectedContentColor = Amber,
-                unselectedContentColor = White70,
-                destructiveContentColor = Rose
-            )
-        }
-    ) {
     Scaffold(
         modifier = modifier,
         containerColor = BgDark
@@ -252,8 +187,7 @@ fun DashboardScreen(
                                 )
                             }
                         },
-                        onMapClick = onMapClick,
-                        onMenuClick = { scope.launch { drawerState.open() } }
+                        onMapClick = onMapClick
                     )
                 }
 
@@ -488,18 +422,20 @@ fun DashboardScreen(
             }
         }
     }
-    }
-
-    if (showLogoutSheet) {
-        LogoutConfirmBottomSheet(
-            onConfirm = {
-                showLogoutSheet = false
-                onLogout()
-            },
-            onDismiss = { showLogoutSheet = false }
-        )
-    }
 }
+
+//
+//if (showLogoutSheet) {
+//        LogoutConfirmBottomSheet(
+//            onConfirm = {
+//                showLogoutSheet = false
+//                onLogout()
+//            },
+//            onDismiss = { showLogoutSheet = false }
+//        )
+//    }
+
+
 
 @Composable
 private fun DashboardHeader(
@@ -507,8 +443,7 @@ private fun DashboardHeader(
     isLoadingLocation: Boolean,
     onLogout: () -> Unit,
     onLocationClick: () -> Unit,
-    onMapClick: () -> Unit = {},
-    onMenuClick: () -> Unit = {}
+    onMapClick: () -> Unit = {}
 ) {
     Box(
         modifier = Modifier
@@ -540,21 +475,6 @@ private fun DashboardHeader(
             ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        IconButton(
-                            onClick = onMenuClick,
-                            modifier = Modifier
-                                .size(40.dp)
-                                .clip(CircleShape)
-                                .background(Color(0x1AFFFFFF))
-                        ) {
-                            Icon(
-                                Icons.Default.Menu,
-                                contentDescription = "Open menu",
-                                tint = White70,
-                                modifier = Modifier.size(20.dp)
-                            )
-                        }
-                        Spacer(Modifier.width(12.dp))
                         Box(
                             modifier = Modifier
                                 .size(44.dp)
@@ -696,7 +616,6 @@ private fun DashboardHeader(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun SearchBar(
     query: String,

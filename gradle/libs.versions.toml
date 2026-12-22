@@ -22,6 +22,7 @@ hilt = "2.51.1"
 hiltNavigation = "1.2.0"
 material3 = "1.4.0"
 playServicesAuth = "21.6.0"
+runtime = "1.13.1"
 
 [libraries]
 androidx-compose-bom-v20241000 = { module = "androidx.compose:compose-bom", version.ref = "composeBomVersion" }
